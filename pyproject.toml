@@ -9,9 +9,11 @@ description = "Defensive SSH security auditing and hardening validation tool"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
+
 authors = [
     {name = "Diniz Rodrigues Martins"}
 ]
+
 keywords = [
     "cybersecurity",
     "ssh",
@@ -28,6 +30,19 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Topic :: Security"
+]
+
+dependencies = [
+    "reportlab>=4.0,<5.0",
+]
+
+[project.optional-dependencies]
+lab = [
+    "ansible-core>=2.20,<3.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.12",
 ]
 
 [project.scripts]
