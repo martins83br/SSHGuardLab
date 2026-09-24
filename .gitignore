@@ -30,3 +30,4 @@ reports/*
 .vscode/
 .idea/
 .DS_Store
+lab/ansible/inventory/lab.ini

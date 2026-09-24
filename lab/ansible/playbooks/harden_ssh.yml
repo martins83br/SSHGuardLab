@@ -1,0 +1,8 @@
+---
+- name: SSHGuardLab SSH hardening
+  hosts: ssh_lab
+  become: true
+  gather_facts: true
+
+  roles:
+    - role: ssh_hardening

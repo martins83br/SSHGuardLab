@@ -1,0 +1,9 @@
+---
+- name: Harden MaxAuthTries
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '^[#\s]*MaxAuthTries\s+'
+    line: "MaxAuthTries {{ sshguard_max_auth_tries }}"
+    backup: true
+    validate: '/usr/sbin/sshd -t -f %s'
+  notify: Reload SSH
