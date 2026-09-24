@@ -144,3 +144,29 @@ def collect_baseline(target: Target) -> dict[str, str]:
         results[name] = run_remote_command(target, command)
 
     return results
+
+
+def collect_sshd_config(target: Target) -> dict[str, str]:
+    """Collect selected values from the effective OpenSSH server configuration."""
+
+    command = (
+        "sudo -n /usr/sbin/sshd -T | "
+        "grep -E "
+        "'^(port|permitrootlogin|passwordauthentication|"
+        "pubkeyauthentication|maxauthtries|loglevel) '"
+    )
+
+    output = run_remote_command(target, command)
+
+    config: dict[str, str] = {}
+
+    for line in output.splitlines():
+        parts = line.strip().split(None, 1)
+
+        if len(parts) != 2:
+            continue
+
+        key, value = parts
+        config[key.lower()] = value.strip().lower()
+
+    return config
